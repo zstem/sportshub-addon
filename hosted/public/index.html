@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sport-O-Hub Hosted Beta</title>
+  <link rel="stylesheet" href="/setup.css">
+  <link rel="stylesheet" href="/favourites.css?v=1.0.0">
+  <script type="module" src="/setup.js?v=1.0.0"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sport-O-Hub <small>Hosted Beta</small></h1>
+      <p>Choose your sports and get a private link for Nuvio. We host and update Sport-O-Hub for you. No GitHub or Cloudflare account is required.</p>
+    </header>
+    <section id="getting-started" aria-labelledby="getting-started-title">
+      <h2 id="getting-started-title">Get your AIOStreams link</h2>
+      <p>You’ll need a configured AIOStreams manifest and Nuvio. If your AIOStreams manifest already includes live sports add-ons, paste it below.</p>
+      <details>
+        <summary>Set up AIOStreams for live sports</summary>
+        <ol>
+          <li>Set up at least one sports add-on and copy its manifest URL.
+            <ul>
+              <li><a href="https://nuviosports.xyz/configure" target="_blank" rel="noopener noreferrer">Nuvio Live Sports</a></li>
+              <li><a href="https://cncverse.dpdns.org/" target="_blank" rel="noopener noreferrer">CNCVerse</a> with live event catalogs enabled</li>
+              <li><a href="https://pengu.uk/" target="_blank" rel="noopener noreferrer">PenguPlay</a> with live sports enabled</li>
+              <li><a href="https://stremverse1.alwaysdata.net/configure" target="_blank" rel="noopener noreferrer">StremVerse</a> with Live Events enabled</li>
+              <li><a href="https://sports.nebulapro.xyz/sports" target="_blank" rel="noopener noreferrer">Nebula Sports</a></li>
+            </ul>
+          </li>
+          <li><a href="https://aiostreams.fortheweak.cloud/stremio/configure?template=https%3A%2F%2Fraw.githubusercontent.com%2Freelhumann-glitch%2Fsportshub%2Fmain%2Fhosted%2Faiostreams-template.json" target="_blank" rel="noopener noreferrer">Open the Sport-O-Hub template in AIOStreams</a> and paste your add-on manifest URLs. For your own AIOStreams instance, import the <a href="https://raw.githubusercontent.com/reelhumann-glitch/sportshub/main/hosted/aiostreams-template.json" target="_blank" rel="noopener noreferrer">template URL</a> and enable Live and HTTP streams.</li>
+          <li>Save your AIOStreams configuration. Copy the AIOStreams manifest URL from its install page and paste it below.</li>
+        </ol>
+      </details>
+    </section>
+    <form id="profile">
+      <label for="manifest">AIOStreams manifest URL</label>
+      <p id="manifest-sources">Use the manifest from an AIOStreams configuration with live sports add-ons enabled.</p>
+      <input id="manifest" type="url" placeholder="https://…/manifest.json" required maxlength="4096"
+        autocomplete="off" spellcheck="false" aria-describedby="manifest-sources manifest-help">
+      <p id="manifest-help">Paste the configured manifest URL from your AIOStreams install page.</p>
+      <h2>Schedule</h2>
+      <label for="time-zone">Time zone</label>
+      <select id="time-zone" aria-describedby="time-zone-help"><option value="America/New_York">America/New York (default)</option></select>
+      <p id="time-zone-help">Sets kickoff times and which games appear in Upcoming Today.</p>
+      <label for="clock-format">Clock format</label>
+      <select id="clock-format">
+        <option value="12">12-hour (7:30 p.m.)</option>
+        <option value="24">24-hour (19:30)</option>
+      </select>
+      <h2>Catalogs</h2>
+      <p>Version 1.0.0 adds Favourites and more sport rows. Your private management link keeps the same install address.</p>
+      <div id="catalogs"></div>
+      <details id="favourites"></details>
+      <label><input type="checkbox" id="hide-empty"> Hide empty sport and league rows</label>
+      <label><input type="checkbox" id="hide-college"> Hide college games</label>
+      <h2>Stream resolution</h2>
+      <label for="minimum-resolution">Minimum stream resolution</label>
+      <select id="minimum-resolution">
+        <option value="0">No minimum</option>
+        <option value="720">720p</option>
+        <option value="1080">1080p</option>
+        <option value="1440">1440p</option>
+        <option value="2160">2160p (4K)</option>
+      </select>
+      <label><input type="checkbox" id="keep-unknown-resolution" checked> Keep streams with unknown resolution</label>
+      <details>
+        <summary>Missing streams or seeing different results across devices?</summary>
+        <p>Playback settings can change which streams appear and how they’re sorted. If streams are missing, try these settings one at a time. Names and availability vary by app and device.</p>
+        <p>In Sport-O-Hub, choose <strong>No minimum</strong> for resolution or enable <strong>Keep streams with unknown resolution</strong>. In your playback app, try the following.</p>
+        <ul>
+          <li>Turn on <strong>Preserve Addon Results &amp; Order</strong>.</li>
+          <li>Set <strong>Stream Sort</strong> to <strong>Default</strong>.</li>
+          <li>Turn off <strong>Cached Only</strong>.</li>
+        </ul>
+        <p>Cached-only and resolution filters can hide live streams, especially when the source doesn’t report video quality. Reopen the same event after each change to compare the results.</p>
+      </details>
+      <h2 id="languages-title">Stream languages</h2>
+      <fieldset class="language-modes" aria-labelledby="languages-title">
+        <label><input type="radio" name="language-mode" value="preferred" checked> English preferred</label>
+        <label><input type="radio" name="language-mode" value="english"> English only</label>
+        <label><input type="radio" name="language-mode" value="any"> Any language</label>
+        <label><input type="radio" name="language-mode" value="selected"> Choose languages</label>
+      </fieldset>
+      <p id="language-help">English only hides streams with an unknown language. English preferred keeps those streams and other languages while favoring English. Filters use language information from your sources.</p>
+      <fieldset id="language-options" hidden>
+        <legend>Languages to include</legend>
+        <div id="language-list"></div>
+        <label><input type="checkbox" name="include-unknown"> Include streams with unknown language</label>
+      </fieldset>
+      <p>We count profiles that load catalogs, request stream lists or encounter errors each day and week. Automatic refreshes count. We use temporary codes for each window and keep aggregate counts, stream availability and response times. These metrics exclude event names, links, IP addresses and playback history.</p>
+      <div class="actions">
+        <button type="submit" id="save" disabled>Generate Sport-O-Hub link</button>
+        <button type="button" id="remove" class="secondary" hidden>Delete profile</button>
+      </div>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Your Sport-O-Hub link for Nuvio</h2>
+      <p>Copy this URL and paste it into Nuvio under Addons.</p>
+      <div class="link-row">
+        <input id="install-link" readonly aria-label="Nuvio manifest link">
+        <button type="button" data-copy="install-link">Copy Nuvio link</button>
+      </div>
+      <div id="manage-block">
+        <label for="manage-link">Private management link</label>
+        <p>Save this link so you can change your rows, replace your AIOStreams URL, or delete your profile later.</p>
+        <div class="link-row">
+          <input id="manage-link" readonly>
+          <button type="button" class="secondary" data-copy="manage-link">Copy management link</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
